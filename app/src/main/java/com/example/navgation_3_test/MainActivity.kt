@@ -24,10 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,14 +61,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun App(modifier: Modifier = Modifier) {
     val backStack = rememberNavBackStack(AppDestination.InputScreen)
-    val currentName by remember {
-        derivedStateOf {
-            when (val key = backStack.last()) {
-                is AppDestination.InputScreen -> "Welcome"
-                is AppDestination.GreetingScreen -> "${key.name}さんのページ"
-                else -> "App"
-            }
-        }
+    val currentName = when (val key = backStack.lastOrNull()) {
+        is AppDestination.InputScreen -> "Welcome"
+        is AppDestination.GreetingScreen -> "${key.name}さんのページ"
+        else -> "App"
     }
 
     Scaffold(
